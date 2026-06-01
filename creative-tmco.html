@@ -1,0 +1,1607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Creative TMCO - Design, performance e tecnologia</title>
+<meta content="Estamos há mais de 10 anos construindo projetos digitais de alto impacto para empresas em todo o Brasil e no mundo. Conheça nosso portfólio!" name="description"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  background: #111110;
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== CSS VARIABLES ===== */
+:root {
+  --yellow: #EAC842;
+  --dark: #111110;
+  --dark2: #1A1A18;
+  --dark3: #222220;
+  --gray: #3A3A38;
+  --gray2: #4A4A48;
+  --silver: #C8C8C4;
+  --white: #FFFFFF;
+  --text-muted: #888884;
+  --border: rgba(255,255,255,0.1);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-pill: 100px;
+  --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ===== TYPOGRAPHY ===== */
+.heading-hero-home {
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--white);
+}
+.heading-secondary_white {
+  font-size: clamp(24px, 3.5vw, 46px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--white);
+}
+.heading-secondary_white.midle-width { max-width: 520px; }
+.heading-secondary_white_contact {
+  font-size: clamp(28px, 4vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+.heading-cta {
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+  max-width: 600px;
+}
+.description-hero {
+  font-size: 15px;
+  color: var(--silver);
+  line-height: 1.6;
+  max-width: 500px;
+}
+.description-right { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+.description-mid-right { font-size: 14px; color: var(--text-muted); line-height: 1.7; max-width: 380px; }
+.description-std { font-size: 14px; color: var(--silver); line-height: 1.7; }
+
+/* ===== BUTTONS ===== */
+.button-yellow_sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--yellow);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  transition: var(--transition);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.button-yellow_sm:hover { background: #f0d04e; transform: translateY(-1px); }
+.button-yellow_sm.large { padding: 14px 22px; font-size: 14px; gap: 10px; }
+.button-yellow_sm.alternate {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  color: var(--white);
+}
+.button-yellow_sm.alternate:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.05); }
+.button-yellow_sm.top { padding: 9px 16px; }
+.ico-button_sm_yellow { width: 16px; height: 16px; flex-shrink: 0; }
+.ico-button_sm_yellow.large { width: 20px; height: 20px; }
+.ico-button_sm_yellow.large2 { width: 18px; height: 18px; }
+.ico-button_sm_yellow.alternate { color: var(--white); }
+
+.button-yellow_form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 14px;
+  background: var(--yellow);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: inherit;
+}
+.button-yellow_form:hover { background: #f0d04e; }
+
+/* ===== BADGES ===== */
+.badge-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--white);
+}
+.badge-gray {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--silver);
+}
+.ico-button_sm_yellow { color: var(--yellow); }
+.ico-button_sm_gray { color: var(--silver); width: 12px; height: 12px; }
+.text-badge, .text-badge-gray, .text-button-yel { font-size: 12px; font-weight: 500; }
+.text-button-yel { color: var(--yellow); }
+
+/* ===== LAYOUT HELPERS ===== */
+.page-wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+.grid-sec {
+  padding: 80px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+.grid-sec.horizontal-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px;
+  width: 100%;
+}
+.grid-sec.overflow-case { max-width: 1280px; margin: 0 auto; padding: 80px 24px; }
+.grid-sec.cta-no-spacing { padding: 0 24px 0; max-width: 100%; }
+.grid-sec-faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+.grid-numbers { max-width: 1280px; margin: 0 auto; padding: 80px 24px; }
+.grid-se-results { max-width: 1280px; margin: 0 auto; padding: 80px 24px; }
+
+/* ===== HEADER / NAV ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(17,17,16,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+}
+.nav-menu {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  position: relative;
+}
+.column-left_menu { display: flex; align-items: center; gap: 32px; }
+.logo-header { height: 28px; width: auto; }
+.nav__list { display: flex; align-items: center; gap: 4px; }
+.nav__link {
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--silver);
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.nav__link:hover, .nav__link.aa:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.svg-9 { width: 16px; height: 16px; transition: transform 0.3s; }
+
+/* Mega Menu */
+.mega {
+  display: none;
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 760px;
+  background: #1C1C1A;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  gap: 16px;
+  grid-template-columns: 180px 1fr;
+  z-index: 200;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.serv:hover .mega { display: grid; }
+.serv:hover .svg-9 { transform: rotate(180deg); }
+.box-title-mega { padding: 8px 4px; }
+.menu-title-mega { font-size: 11px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 12px; }
+.service-list { display: flex; flex-direction: column; gap: 4px; }
+.service-item-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.service-item-menu:hover { background: rgba(255,255,255,0.05); }
+.menu-ico-wrap { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border-radius: 8px; }
+.menu-item-ico { width: 18px; height: 18px; }
+.content-menu-item { font-size: 13px; font-weight: 600; color: var(--white); }
+.content-menu-item.filtered { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+.acordeon-serv-description { font-size: 11px; color: var(--text-muted); }
+.acordeon-serv-description.filtered { font-size: 13px; color: var(--silver); line-height: 1.6; }
+.collection-list-2 { display: none; }
+.filtered-item { padding: 12px; }
+
+/* Toggle mobile */
+.toggle { display: none; cursor: pointer; align-items: center; justify-content: center; width: 40px; height: 40px; }
+.toggle .close { display: none; }
+.ico-button_sm_yellow.large { width: 24px; height: 24px; }
+.overlay { display: none; }
+
+/* ===== HERO ===== */
+.main-wrapper { flex: 1; }
+.hero-home-wrap {
+  min-height: 85vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 80px 24px 64px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.content-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+}
+.top-content-conteiner { display: flex; flex-direction: column; gap: 20px; }
+.bottom-content-conteiner { display: flex; gap: 12px; flex-wrap: wrap; }
+.text-button { font-size: 14px; font-weight: 600; }
+
+/* ===== PORTFOLIO STRIP ===== */
+.full-sec { overflow: hidden; padding: 32px 0; }
+.portfolio-wrapper-image {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  animation: scrollLeft 40s linear infinite;
+  margin-bottom: 12px;
+}
+.portfolio-wrapper-image.second-line { animation: scrollRight 38s linear infinite; }
+.portfolio-list-image { display: flex; gap: 12px; }
+.portfolio-item-image { flex-shrink: 0; }
+.image-portfolio { width: 260px; height: 180px; object-fit: cover; border-radius: var(--radius); }
+@keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes scrollRight { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
+
+/* ===== CLIENT LOGOS ===== */
+.logo-wrap { overflow: hidden; }
+.logo-lista {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 0;
+}
+.logo-cliente { flex-shrink: 0; }
+.img-logo-cliente {
+  height: 24px;
+  width: auto;
+  opacity: 0.4;
+  filter: brightness(10);
+  transition: opacity 0.3s;
+}
+.img-logo-cliente:hover { opacity: 0.8; }
+
+/* ===== SECTION HEADERS ===== */
+.container-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 56px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid var(--border);
+}
+.line-full-w { flex-shrink: 0; }
+.conteiner-horizontal-simple { display: flex; flex-direction: column; gap: 12px; }
+
+/* ===== SERVICES ACORDEON ===== */
+.column { display: flex; flex-direction: column; gap: 24px; }
+.services-list-expand { display: flex; flex-direction: column; gap: 0; }
+.service-item-acordeon {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  overflow: hidden;
+}
+.content-service { padding: 20px 0; }
+.acordeon-service-content { display: flex; align-items: flex-start; gap: 16px; }
+.acordeon-serv-ico { width: 24px; height: 24px; flex-shrink: 0; margin-top: 2px; }
+.body-service-content { flex: 1; }
+.acordeon-serv-title-item { font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+.actions-acordoen { display: flex; justify-content: flex-end; padding-top: 4px; }
+.ico-acordeon { width: 20px; height: 20px; color: var(--text-muted); }
+.ico-acordeon.close { display: none; }
+.service-item-acordeon.active .ico-acordeon.open { display: none; }
+.service-item-acordeon.active .ico-acordeon.close { display: block; color: var(--yellow); }
+.service-item-acordeon.active .acordeon-serv-title-item { color: var(--yellow); }
+
+/* Image acordeon */
+.image-service-acordeon-wrap { position: sticky; top: 80px; }
+.image-service-acordeon-list { position: relative; }
+.image-service-acordeon-item { display: none; }
+.image-service-acordeon-item[data-slug="identidade-visual"] { display: block; }
+.image-service-acordeon-item.active { display: block; }
+.image-service-acordeon {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ===== BENTO GRID ===== */
+.wrap-bento-grid { margin-top: 16px; }
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 12px;
+}
+.card-bento-grid {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  min-height: 280px;
+}
+.four-column-span { grid-column: span 4; }
+.eight-column-span { grid-column: span 8; }
+.bg-card-1 { background: #1A1A18; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+.bg-card-2 { background: #1C1C1A; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: flex-end; }
+.bg-card-3 { background: #1A1A18; border: 1px solid var(--border); display: flex; flex-direction: row-reverse; }
+.bg-card-4 { background: #222220; border: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+.content-card-bento { padding: 24px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+.process-item-title { font-size: 22px; font-weight: 700; color: var(--white); }
+.description-process { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.image-bento-card { flex: 1; overflow: hidden; }
+.image-bento-card img { width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+.image-bento-card-2 { flex-shrink: 0; height: 200px; overflow: hidden; }
+.image-bento-card-2 img { width: 100%; height: 100%; object-fit: cover; }
+.image-bento-card-2 .mobile { display: none; }
+.image-bento-card.card-3 { width: 55%; flex-shrink: 0; }
+.image-card-3 { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== CTA BANNER ===== */
+.cta-wrap {
+  background: var(--yellow);
+  border-radius: var(--radius);
+  padding: 56px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  margin: 0 24px;
+  max-width: calc(1280px - 48px);
+  margin: 0 auto;
+}
+.logo-cta { height: 32px; width: auto; filter: brightness(0); opacity: 0.7; }
+
+/* ===== CASES ===== */
+.case-list-wrap { margin-top: 16px; }
+.case-cascade-list { display: flex; flex-direction: column; }
+.case-cascade-item {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+.case-cascade-item:hover { background: rgba(255,255,255,0.02); border-radius: var(--radius); padding-left: 16px; padding-right: 16px; margin: 0 -16px; }
+.column-card-case { display: flex; flex-direction: column; gap: 24px; }
+.flex-col-case { display: flex; flex-direction: column; gap: 12px; }
+.simple-badge {
+  display: inline-flex;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.08);
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--silver);
+  width: fit-content;
+}
+.stack-wrapper { display: flex; gap: 6px; }
+.case-cascade-title {
+  font-size: clamp(16px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--white);
+}
+.short-description-case { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.button-yellow_sm.cases-button {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  color: var(--white);
+  padding: 8px 14px;
+}
+.button-yellow_sm.cases-button:hover { border-color: var(--yellow); color: var(--yellow); }
+.text-button_md { font-size: 13px; font-weight: 600; }
+.case-image-cascade {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+.column .case-image-cascade { height: 100%; }
+.ff-width { max-width: 480px; }
+
+/* ===== CONTACT FORM ===== */
+.box-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.title-contact { display: flex; flex-direction: column; gap: 32px; }
+.column-sxt5 { display: flex; flex-direction: column; gap: 16px; }
+.column-trt { margin-top: 8px; }
+.list-contact-check { display: flex; flex-direction: column; gap: 12px; }
+.item-check-contact { display: flex; align-items: center; gap: 10px; }
+.ico_custom-list { width: 18px; height: 18px; }
+.item-custom-list { font-size: 13px; color: var(--silver); }
+.form-contact { background: #1A1A18; border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+.form { display: flex; flex-direction: column; gap: 0; }
+.field-wrap { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.rotulo-form { font-size: 12px; font-weight: 500; color: var(--silver); }
+.rotulo-form span { color: var(--yellow); }
+.field { position: relative; }
+.field-form {
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--white);
+  font-family: inherit;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.field-form::placeholder { color: var(--text-muted); }
+.field-form:focus { outline: none; border-color: rgba(255,255,255,0.3); }
+.field-form.select { cursor: pointer; background-image: none; }
+.field-form.message { padding-right: 16px; height: 100px; resize: none; }
+.field-form.with-ico { padding-right: 40px; }
+.ico-field { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; opacity: 0.4; }
+.ico-field.phone { width: 16px; height: 16px; }
+.privacy-label { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+.link { color: var(--yellow); }
+.checkbox-field { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; }
+.checkbox {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 4px;
+  margin-top: 2px;
+  background: rgba(255,255,255,0.05);
+}
+.hidden-field { display: none; }
+.send_button { display: none; }
+
+/* ===== RESULTS / IMPACT CARDS ===== */
+.wrap-grid-impacto { margin-top: 16px; }
+.grid-std {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.card-grid {
+  background: #1A1A18;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+}
+.content-card-acordeon { padding: 24px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.acordeon-card-wrap { flex: 1; }
+.acordeon-top-line { margin-bottom: 12px; }
+.slide-wrap { display: flex; align-items: center; gap: 8px; overflow: hidden; }
+.ico-slide-impacto { width: 16px; height: 16px; color: var(--text-muted); flex-shrink: 0; }
+.text-slide-impacto { font-size: 11px; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; transition: transform 0.4s; }
+.text-slide-impacto.second-line { color: var(--yellow); }
+.card-grid:hover .text-slide-impacto.first-line { transform: translateX(-100%); opacity: 0; }
+.why-title { font-size: 17px; font-weight: 700; color: var(--white); }
+.acordeon-bottom-line { display: none; }
+.card-grid.active .acordeon-bottom-line, .card-grid:hover .acordeon-bottom-line { display: block; margin-top: 8px; }
+.description-why { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.action-acordeon { flex-shrink: 0; }
+.ico-sanfona { width: 12px; height: 12px; color: var(--text-muted); }
+.ico-sanfona.close { display: none; }
+.card-grid.active .ico-sanfona.open { display: none; }
+.card-grid.active .ico-sanfona.close { display: block; color: var(--yellow); }
+
+/* ===== NUMBERS SECTION ===== */
+.wrap-grid-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+.metric-card {
+  background: #1A1A18;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.metric-card.highlight-card { background: var(--yellow); border-color: var(--yellow); }
+.metric-card.highlight-card-secondary { background: rgba(234,200,66,0.1); border-color: rgba(234,200,66,0.3); }
+.metric-card.dark-number { background: #222220; }
+.metric-card.silver-card { background: #EBEBEB; }
+.metric-card.silver-card-two-col { grid-column: span 2; background: #F5F5F5; display: flex; flex-direction: row; align-items: center; gap: 24px; }
+.metric-card-image { border-radius: var(--radius); overflow: hidden; }
+.image-4-3 { width: 100%; height: 220px; object-fit: cover; }
+.number-dark { font-size: clamp(36px, 5vw, 56px); font-weight: 800; color: var(--dark); line-height: 1; }
+.number-silver { font-size: clamp(36px, 5vw, 56px); font-weight: 800; color: var(--silver); line-height: 1; }
+.content-number { display: flex; flex-direction: column; gap: 4px; }
+.number-title { font-size: 14px; font-weight: 700; color: var(--dark); }
+.number-description { font-size: 12px; color: rgba(0,0,0,0.5); }
+.number-title-silver { font-size: 14px; font-weight: 700; color: var(--silver); }
+.number-description-silver { font-size: 12px; color: var(--text-muted); }
+
+/* ===== FAQ ===== */
+.left-column { display: flex; flex-direction: column; gap: 32px; }
+.faq-top-content { display: flex; flex-direction: column; gap: 16px; }
+.wrap-faq { display: flex; flex-direction: column; gap: 0; }
+.grid-faq { border-bottom: 1px solid var(--border); }
+.card-faq { cursor: pointer; }
+.content-acordeon { padding: 20px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.acordeon-title { flex: 1; }
+.faq-title { font-size: 15px; font-weight: 600; color: var(--white); }
+.acordeon-description { display: none; padding-bottom: 16px; }
+.card-faq.active .acordeon-description { display: block; }
+.description-faq { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.buttons-acordeon { flex-shrink: 0; padding-top: 2px; }
+.acordeon-ico { width: 12px; height: 12px; color: var(--text-muted); }
+.acordeon-ico.close { display: none; }
+.card-faq.active .acordeon-ico.open { display: none; }
+.card-faq.active .acordeon-ico.close { display: block; color: var(--yellow); }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #0D0D0C;
+  border-top: 1px solid var(--border);
+  padding: 64px 24px 32px;
+}
+.footer-wrap { max-width: 1280px; margin: 0 auto; }
+.top-footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  margin-bottom: 48px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--border);
+  align-items: start;
+}
+.basic-infos { display: flex; flex-direction: column; gap: 20px; }
+.logo-footer { height: 28px; width: auto; }
+.info-box { display: flex; flex-direction: column; gap: 6px; }
+.info-text { font-size: 13px; color: var(--text-muted); }
+.social-box { display: flex; gap: 12px; }
+.social-icon { width: 20px; height: 20px; color: var(--text-muted); transition: color 0.2s; }
+a:hover .social-icon { color: var(--white); }
+.right-footer { display: flex; gap: 64px; }
+.footer-col { display: flex; flex-direction: column; gap: 16px; }
+.footer-title { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 4px; }
+.footer-link { font-size: 13px; color: var(--silver); transition: color 0.2s; }
+.footer-link:hover { color: var(--white); }
+.bottom-footer { display: flex; justify-content: space-between; align-items: center; }
+.copyright { font-size: 12px; color: var(--text-muted); }
+
+/* ===== SECTION LINE SEPARATOR ===== */
+section + section { border-top: 1px solid rgba(255,255,255,0.04); }
+
+/* ===== MOBILE ===== */
+@media (max-width: 991px) {
+  .grid-sec.horizontal-wrap { grid-template-columns: 1fr; }
+  .grid-sec-faq { grid-template-columns: 1fr; }
+  .box-contact { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: 1fr 1fr; }
+  .four-column-span, .eight-column-span { grid-column: span 1; }
+  .image-service-acordeon-item { display: none !important; }
+  .grid-std { grid-template-columns: 1fr; }
+  .metric-card.silver-card-two-col { grid-column: span 1; flex-direction: column; }
+  .wrap-grid-numbers { grid-template-columns: 1fr 1fr; }
+  .right-footer { gap: 32px; flex-wrap: wrap; }
+}
+
+@media (max-width: 767px) {
+  .nav__list { display: none; }
+  .toggle { display: flex; }
+  .button-yellow_sm.top { display: none; }
+  .column-left_menu { gap: 0; }
+  .hero-home-wrap { min-height: 70vh; padding: 60px 16px 48px; }
+  .grid-sec { padding: 48px 16px; }
+  .grid-sec.horizontal-wrap { padding: 48px 16px; }
+  .grid-sec-faq { padding: 48px 16px; }
+  .grid-numbers, .grid-se-results { padding: 48px 16px; }
+  .case-cascade-item { grid-template-columns: 1fr; }
+  .case-image-cascade { height: 220px; }
+  .container-line { flex-direction: column; gap: 20px; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .four-column-span, .eight-column-span { grid-column: span 1; }
+  .wrap-grid-numbers { grid-template-columns: 1fr; }
+  .top-footer { grid-template-columns: 1fr; gap: 32px; }
+  .bottom-footer { flex-direction: column; gap: 12px; text-align: center; }
+  .cta-wrap { padding: 36px 24px; margin: 0 16px; }
+  .heading-cta { font-size: 22px; }
+  .mega { width: calc(100vw - 32px); left: 50%; }
+  
+  /* Mobile nav overlay */
+  .overlay.active { display: flex; flex-direction: column; }
+  .toggle.open .close { display: block; }
+  .toggle.open .hamb { display: none; }
+}
+
+/* ===== SCROLL ANIMATIONS ===== */
+.fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ===== MOBILE NAV OVERLAY ===== */
+.overlay.std {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(17,17,16,0.98);
+  backdrop-filter: blur(12px);
+  z-index: 50;
+  flex-direction: column;
+  padding: 24px;
+  gap: 8px;
+}
+.overlay.active { display: flex; }
+.nav_list_mobile { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.nav_list_mobile .nav__link {
+  display: flex;
+  padding: 14px 16px;
+  font-size: 16px;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border-bottom: 1px solid var(--border);
+}
+.button-yellow_sm.menu { width: 100%; justify-content: center; margin-top: 16px; padding: 14px; }
+</style>
+</head>
+<body>
+
+<section class="page-wrapper">
+<!-- HEADER -->
+<header class="header">
+  <div class="nav-menu">
+    <div class="column-left_menu">
+      <a href="/" class="w-inline-block">
+        <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/6a10b067d42a8ee2e1c3dd24_TMCO_LOGO_white.svg" alt="Creative TMCO" class="logo-header"
+          onerror="this.onerror=null;this.parentElement.innerHTML='<span style=\'font-size:18px;font-weight:800;color:white;letter-spacing:-0.04em\'>Creative TMCO</span>'"/>
+      </a>
+      <ul role="list" class="nav__list">
+        <li class="nav__item"><a href="#sobre" class="nav__link">Sobre</a></li>
+        <li class="nav__item serv" style="position:relative">
+          <a href="#" class="nav__link aa">Serviços
+            <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 21" fill="none" class="svg-9"><path d="M5 8L10 13L15 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </a>
+          <div class="mega">
+            <div class="box-title-mega">
+              <div class="mega-tiltle"><h6 class="menu-title-mega">Serviços</h6></div>
+              <div class="service-list">
+                <div class="service-item-menu">
+                  <div class="menu-ico-wrap"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69341b60b7880b2b60cc0cb4_Icon-2.svg" alt="" class="menu-item-ico" onerror="this.style.display='none'"/></div>
+                  <div class="menu-service-content"><div class="content-menu-item">Performance</div><div class="acordeon-serv-description">Criatividade, dados e inteligência.</div></div>
+                </div>
+                <div class="service-item-menu">
+                  <div class="menu-ico-wrap"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69341b4e2d3f9984e2e028f5_Icon-1.svg" alt="" class="menu-item-ico" onerror="this.style.display='none'"/></div>
+                  <div class="menu-service-content"><div class="content-menu-item">Design</div><div class="acordeon-serv-description">Criatividade, consistência e impacto.</div></div>
+                </div>
+                <div class="service-item-menu">
+                  <div class="menu-ico-wrap"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dd3f13010f5c14700c62f3_monitor.svg" alt="" class="menu-item-ico" onerror="this.style.display='none'"/></div>
+                  <div class="menu-service-content"><div class="content-menu-item">Tecnologia</div><div class="acordeon-serv-description">Criatividade, experiência e escala.</div></div>
+                </div>
+              </div>
+            </div>
+            <div style="padding:12px">
+              <div class="content-menu-item filtered">Performance</div>
+              <div class="acordeon-serv-description filtered">Geramos oportunidades por meio de conteúdo que converte e estratégias de mídia paga orientadas por dados. Nosso foco é atrair, qualificar e transformar a sua audiência em resultado.</div>
+              <div style="display:flex;gap:8px;margin-top:16px">
+                <a href="#contato" class="button-yellow_sm" style="padding:8px 14px;font-size:12px">Fale conosco</a>
+                <a href="#cases" class="button-yellow_sm alternate" style="padding:8px 14px;font-size:12px">Confira os Cases</a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="nav__item"><a href="#cases" class="nav__link">Cases</a></li>
+      </ul>
+    </div>
+    <a href="#contato" class="button-yellow_sm top">
+      <div class="text-button medium">Fale com a gente</div>
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 21" fill="none" class="ico-button_sm_yellow"><path d="M6.66671 10.5H6.67504M10 10.5H10.0084M13.3334 10.5H13.3417M17.5033 10.5C17.5033 14.6421 14.1454 18 10.0033 18C8.30629 18 2.5039 18 2.5039 18C2.5039 18 3.80323 14.8801 3.28322 13.834C2.78401 12.8297 2.5033 11.6976 2.5033 10.5C2.5033 6.35786 5.86116 3 10.0033 3C14.1454 3 17.5033 6.35786 17.5033 10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </a>
+    <div class="toggle" id="menuToggle">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="ico-button_sm_yellow large hamb"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" class="ico-button_sm_yellow large close" style="display:none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+    </div>
+    <div class="overlay std" id="mobileNav">
+      <ul role="list" class="nav_list_mobile">
+        <li class="nav__item"><a href="#sobre" class="nav__link">Sobre</a></li>
+        <li class="nav__item"><a href="#" class="nav__link">Serviços</a></li>
+        <li class="nav__item"><a href="#cases" class="nav__link">Cases</a></li>
+      </ul>
+      <a href="#contato" class="button-yellow_sm menu">
+        <div class="text-button medium">Fale com a gente</div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 20 21" fill="none" class="ico-button_sm_yellow"><path d="M6.66671 10.5H6.67504M10 10.5H10.0084M13.3334 10.5H13.3417M17.5033 10.5C17.5033 14.6421 14.1454 18 10.0033 18C8.30629 18 2.5039 18 2.5039 18C2.5039 18 3.80323 14.8801 3.28322 13.834C2.78401 12.8297 2.5033 11.6976 2.5033 10.5C2.5033 6.35786 5.86116 3 10.0033 3C14.1454 3 17.5033 6.35786 17.5033 10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main id="topo" class="main-wrapper">
+
+  <!-- HERO -->
+  <section class="hero-home-wrap">
+    <div class="content-hero">
+      <div class="top-content-conteiner fade-in">
+        <h1 class="heading-hero-home">Design, performance e tecnologia para impulsionar grandes negócios</h1>
+        <div class="description-hero">Há mais de 10 anos construindo projetos digitais de alto impacto para empresas em todo o Brasil e no mundo.</div>
+      </div>
+      <div class="bottom-content-conteiner fade-in" style="transition-delay:0.15s">
+        <a href="#contato" class="button-yellow_sm large">
+          <div class="text-button">Fale com a Creative</div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 25 24" fill="none" class="ico-button_sm_yellow large"><path d="M7.5 17L17.5 7M17.5 7H8.5M17.5 7V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+        <a href="#cases" class="button-yellow_sm large alternate">
+          <div class="text-button">Nossos Projetos</div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 25 24" fill="none" class="ico-button_sm_yellow large2"><path d="M15.5 12C15.5 13.6569 14.1569 15 12.5 15C10.8431 15 9.5 13.6569 9.5 12C9.5 10.3431 10.8431 9 12.5 9C14.1569 9 15.5 10.3431 15.5 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12.5004 5C8.02281 5 4.23253 7.94288 2.95825 12C4.23251 16.0571 8.02281 19 12.5005 19C16.9781 19 20.7684 16.0571 22.0426 12C20.7684 7.94291 16.9781 5 12.5004 5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO STRIP -->
+  <section class="full-sec">
+    <div class="portfolio-wrapper-image">
+      <div class="portfolio-list-image">
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498e60773edc12a9d7dd3c_melissa_BF_2.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498dd4a4444650c126eb0e_rayban.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dc2f668bd8f4b3a94ee852_27.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69455e464324f4396388a298_05.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dc2f984b962cb065a1d4e1_33.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498e8a8b06fd9252414ddb_abav.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498e9a9ab14b89e33d59ac_bertolini.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498eb3459311460c4bff93_cartuxa.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498ec89e53c8a5fa97c907_unimed.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498efbd8d7b61dc0edda2e_Protagonistas_CTM_01.png" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498f2ac1c398990404db13_tresmarias.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498f3d60ad1141f000d678_melissale.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/697278417ce6e25ba28606e3_Cartuxa%20-%20GIF%20(1).gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6972785ae712d90f498d3690_Evertec%20-%20GIF%20(1).gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498e60773edc12a9d7dd3c_melissa_BF_2.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498dd4a4444650c126eb0e_rayban.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dc2f668bd8f4b3a94ee852_27.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dc2f984b962cb065a1d4e1_33.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+      </div>
+    </div>
+    <div class="portfolio-wrapper-image second-line">
+      <div class="portfolio-list-image">
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6998c21f2204cfd6a0a1f8ea_05.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69728089031231f030052ecd_ezgif-5035ead6225ee75f.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6972788185d14198b7fdb0da_U%CC%81nico%20Viagens%20-%20GIF%20(1).gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6972785ae712d90f498d3690_Evertec%20-%20GIF%20(1).gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/697278417ce6e25ba28606e3_Cartuxa%20-%20GIF%20(1).gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498f3d60ad1141f000d678_melissale.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498f2ac1c398990404db13_tresmarias.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498efbd8d7b61dc0edda2e_Protagonistas_CTM_01.png" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498ec89e53c8a5fa97c907_unimed.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498e9a9ab14b89e33d59ac_bertolini.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <!-- Duplicate -->
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6998c21f2204cfd6a0a1f8ea_05.jpg" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69728089031231f030052ecd_ezgif-5035ead6225ee75f.gif" loading="lazy" alt="" class="image-portfolio"/></div>
+        <div class="portfolio-item-image"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6972788185d14198b7fdb0da_U%CC%81nico%20Viagens%20-%20GIF%20(1).gif" loading="lazy" alt="" class="image-portfolio"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT LOGOS -->
+  <section class="grid-sec">
+    <div class="logo-wrap">
+      <div role="list" class="logo-lista">
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dfd9bf254f6718f2c67523_Logo%3Dmelissa.svg" loading="lazy" alt="Melissa" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694557ae3ec1750b6d0dfb76_Logo%3Dhaus-concept.svg" loading="lazy" alt="Haus Concept" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694557fc51a0ce340b5ab43e_Logo%3Devviva.svg" loading="lazy" alt="Evviva" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69455810882273fbb6cb9670_Logo%3Dcoza.svg" loading="lazy" alt="Coza" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6945582402df609e65c79358_Logo%3Dbertolini.svg" loading="lazy" alt="Bertolini" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694aae66812e3716f09c1e26_Logo%3Dgl-events.svg" loading="lazy" alt="GL Events" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694aae8f682e256114aa0174_Logo%3Dabav.svg" loading="lazy" alt="ABAV" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694aae9fdafae056ac1c822b_Logo%3Ddeva-curl.svg" loading="lazy" alt="Deva Curl" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694aaeb01c330c9712d2beef_Logo%3Devertec.svg" loading="lazy" alt="Evertec" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694aaebedc3c69deebb51bc4_Logo%3Dmed%2B.svg" loading="lazy" alt="Med+" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694aaed28ab94d4ca3011092_Logo%3Dcartuxa.svg" loading="lazy" alt="Cartuxa" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694aaef6cdd57486cfb82704_Logo%3Dvidalink.svg" loading="lazy" alt="Vidalink" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dfd8dcd15f3d3d57c1d888_Logo%3Dunimed.svg" loading="lazy" alt="Unimed" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dfd949192b5a1a84f877c8_Logo%3Dgrendene.svg" loading="lazy" alt="Grendene" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dfd9add82f38eb81928d84_Logo%3Dcartago.svg" loading="lazy" alt="Cartago" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dfdd367386ff6792b6d9e7_Logo%3Drider.svg" loading="lazy" alt="Rider" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6945579f9e534cd470759bfb_Logo%3Dipanema.svg" loading="lazy" alt="Ipanema" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694557bca5ec8f5564b6f224_Logo%3Dgrupo-brinox.svg" loading="lazy" alt="Grupo Brinox" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694557e4a579a67b24e3bd53_Logo%3Ddocile.svg" loading="lazy" alt="Dócile" class="img-logo-cliente"/></div>
+        <div class="logo-cliente"><img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/6945582dc8c710a52f45b777_Logo%3Darezzo%26co.svg" loading="lazy" alt="Arezzo" class="img-logo-cliente"/></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES ACORDEON -->
+  <section class="grid-sec horizontal-wrap fade-in">
+    <div class="w-layout-blockcontainer column">
+      <a href="#" class="badge-dark">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" class="ico-button_sm_yellow"><path d="M10.6143 5.13572C11.0675 5.38308 11.375 5.86397 11.375 6.41668C11.375 7.2221 10.7221 7.87501 9.91667 7.87501C9.36396 7.87501 8.88307 7.56754 8.63571 7.11431M10.6143 5.13572L12.25 3.50001L9.33333 3.50001L8.16667 2.33335C7.52233 1.68901 6.47767 1.68901 5.83333 2.33335C5.189 2.97768 5.189 4.02235 5.83333 4.66668L7 5.83335L7 8.75001L8.63571 7.11431M10.6143 5.13572L8.63571 7.11431M5.24982 12.2498L4.08316 6.99984L6.12482 4.95817M1.74982 12.2498L8.74982 12.2498" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <div class="text-badge medium">Fale com a Creative</div>
+      </a>
+      <h2 class="heading-secondary_white">Soluções digitais de alto desempenho para grandes projetos</h2>
+      <div class="description-hero">Um time preparado para desenvolver projetos completos, integrando estratégia e performance para gerar oportunidades.</div>
+      <div class="services-list-expand" id="servicesAcordeon">
+        <div class="service-item-acordeon active" data-slug="identidade-visual">
+          <div class="content-service">
+            <div class="acordeon-service-content">
+              <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69341b4e2d3f9984e2e028f5_Icon-1.svg" loading="lazy" alt="" class="acordeon-serv-ico ico-yel" onerror="this.style.display='none'"/>
+              <div class="body-service-content">
+                <div class="acordeon-serv-title-item">Design</div>
+                <div class="acordeon-serv-description">Criamos identidades visuais fortes e campanhas de marketing que conectam, comunicam e posicionam sua marca. Do conceito aos criativos, entregamos consistência e impacto visual.</div>
+              </div>
+            </div>
+            <div class="actions-acordoen">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-acordeon open disappear"><path d="M6 10H14M10 6V14M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-acordeon close"><path d="M6 10H14M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+        <div class="service-item-acordeon" data-slug="performance">
+          <div class="content-service">
+            <div class="acordeon-service-content">
+              <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69341b60b7880b2b60cc0cb4_Icon-2.svg" loading="lazy" alt="" class="acordeon-serv-ico ico-yel" onerror="this.style.display='none'"/>
+              <div class="body-service-content">
+                <div class="acordeon-serv-title-item">Performance</div>
+                <div class="acordeon-serv-description">Geramos oportunidades por meio de conteúdo que converte e estratégias de mídia paga orientadas por dados. Nosso foco é atrair, qualificar e transformar a sua audiência em resultado.</div>
+              </div>
+            </div>
+            <div class="actions-acordoen">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-acordeon open"><path d="M6 10H14M10 6V14M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-acordeon close"><path d="M6 10H14M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+        <div class="service-item-acordeon" data-slug="tecnologia">
+          <div class="content-service">
+            <div class="acordeon-service-content">
+              <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dd3f13010f5c14700c62f3_monitor.svg" loading="lazy" alt="" class="acordeon-serv-ico ico-yel" onerror="this.style.display='none'"/>
+              <div class="body-service-content">
+                <div class="acordeon-serv-title-item">Tecnologia</div>
+                <div class="acordeon-serv-description">Desenvolvemos sites institucionais, plataformas e sistemas que impulsionam negócios. Soluções web robustas e escaláveis, pensadas para gerar visibilidade, performance e oportunidades.</div>
+              </div>
+            </div>
+            <div class="actions-acordoen">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-acordeon open"><path d="M6 10H14M10 6V14M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-acordeon close"><path d="M6 10H14M19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1C14.9706 1 19 5.02944 19 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#cases" class="button-yellow_sm" style="width:fit-content;margin-top:8px">
+        <div class="text-button_md">Nossos cases</div>
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" class="ico-button_sm_yellow large"><path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12.0004 5C7.52281 5 3.73253 7.94288 2.45825 12C3.73251 16.0571 7.52281 19 12.0005 19C16.4781 19 20.2684 16.0571 21.5426 12C20.2684 7.94291 16.4781 5 12.0004 5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </a>
+    </div>
+    <div class="w-layout-blockcontainer column">
+      <div class="image-service-acordeon-wrap" id="serviceImages">
+        <div class="image-service-acordeon-list">
+          <div data-slug="identidade-visual" class="image-service-acordeon-item active">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498d80d252a2b86446501d_Design.jpg" loading="lazy" alt="" class="image-service-acordeon"/>
+          </div>
+          <div data-slug="performance" class="image-service-acordeon-item">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498d45ac92d1635a661bc6_performance.jpg" loading="lazy" alt="" class="image-service-acordeon"/>
+          </div>
+          <div data-slug="tecnologia" class="image-service-acordeon-item">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498d9142cdb56eb2a602ca_Tecnologia3.jpg" loading="lazy" alt="" class="image-service-acordeon"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS BENTO GRID -->
+  <section class="grid-sec horizontal-wrap" style="grid-template-columns:1fr">
+    <div class="container-line">
+      <div class="line-full-w">
+        <a href="#" class="badge-dark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" class="ico-button_sm_yellow"><path d="M3.79167 4.66667C4.59708 4.66667 5.25 4.01375 5.25 3.20833C5.25 2.40292 4.59708 1.75 3.79167 1.75C2.98625 1.75 2.33334 2.40292 2.33334 3.20833C2.33334 4.01375 2.98625 4.66667 3.79167 4.66667ZM3.79167 4.66667V9.33333M3.79167 9.33333C2.98625 9.33333 2.33334 9.98625 2.33334 10.7917C2.33334 11.5971 2.98625 12.25 3.79167 12.25C4.59708 12.25 5.25 11.5971 5.25 10.7917C5.25 9.98625 4.59708 9.33333 3.79167 9.33333ZM10.2083 9.33333V7M10.2083 9.33333C11.0138 9.33333 11.6667 9.98625 11.6667 10.7917C11.6667 11.5971 11.0138 12.25 10.2083 12.25C9.40292 12.25 8.75 11.5971 8.75 10.7917C8.75 9.98625 9.40292 9.33333 10.2083 9.33333ZM11.6667 1.75L8.75 4.66667M8.75 1.75L11.6667 4.66667" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div class="text-button-yel medium">Processo</div>
+        </a>
+      </div>
+      <div class="conteiner-horizontal-simple">
+        <h3 class="heading-secondary_white midle-width">Desenvolvemos soluções para potencializar o seu negócio</h3>
+        <div class="description-right">Conhecimento, validação e escalibilidade.</div>
+      </div>
+    </div>
+    <div class="wrap-bento-grid">
+      <div class="bento-grid">
+        <div class="card-bento-grid four-column-span bg-card-1">
+          <div class="content-card-bento">
+            <a href="#" class="badge-gray">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_gray"><path d="M4.24772 6.12963L5.32464 7.16667L7.74772 4.83333M11.25 6C11.25 8.89949 8.89949 11.25 6 11.25C4.81209 11.25 0.750422 11.25 0.750422 11.25C0.750422 11.25 1.65995 9.06608 1.29595 8.33379C0.946497 7.63079 0.75 6.83834 0.75 6C0.75 3.1005 3.1005 0.75 6 0.75C8.89949 0.75 11.25 3.1005 11.25 6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div class="text-badge-gray medium">Escutar</div>
+            </a>
+            <div class="process-item-title">Descobrir</div>
+            <div class="description-process">Dedicamos tempo para entender o problema e revelar novas oportunidades</div>
+          </div>
+          <div class="image-bento-card">
+            <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/69499d5ca575aadb2430f5b2_descobrir-img.png" loading="lazy" alt="" class="image"/>
+          </div>
+        </div>
+        <div class="card-bento-grid eight-column-span bg-card-2">
+          <div class="image-bento-card-2">
+            <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/69499bdff6eeb67e1a202d80_evoluir-desktop-img.png" loading="lazy" alt="" class="image-card2 desktop"/>
+          </div>
+          <div class="content-card-bento">
+            <a href="#" class="badge-gray">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_gray"><path d="M2.5 4.25H9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div class="text-badge-gray medium">Planejar</div>
+            </a>
+            <div class="process-item-title">Evoluir</div>
+            <div class="description-process">Estruturamos a solução para garantir uma experiência fluida e eficaz.</div>
+          </div>
+        </div>
+        <div class="card-bento-grid eight-column-span bg-card-3">
+          <div class="image-bento-card card-3">
+            <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/6949a2873a1efbd1f0755a80_entregar-desktop-img.png" loading="lazy" alt="" class="image-card-3"/>
+          </div>
+          <div class="content-card-bento">
+            <a href="#" class="badge-gray">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_gray"><path d="M6 12V10.5M6 1.5V0M1.5 6H0M12 6H10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+              <div class="text-badge-gray medium">Desenvolver</div>
+            </a>
+            <div class="process-item-title">Entregar</div>
+            <div class="description-process">Aplicamos processos maduros para cumprir prazos e superar expectativas</div>
+          </div>
+        </div>
+        <div class="card-bento-grid four-column-span bg-card-4">
+          <div class="content-card-bento">
+            <a href="#" class="badge-gray">
+              <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_gray"><path d="M6 2L7.2 4.5L10 4.9L8 6.8L8.5 9.5L6 8.2L3.5 9.5L4 6.8L2 4.9L4.8 4.5L6 2Z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div class="text-badge-gray medium">Otimizar</div>
+            </a>
+            <div class="process-item-title">Escalar</div>
+            <div class="description-process">Tratamos cada projeto como algo vivo, pronto para crescer continuamente</div>
+          </div>
+          <div class="image-bento-card">
+            <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/6949a126ae42bde5937532ca_escalar-img.png" loading="lazy" alt="" class="image"/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="grid-sec cta-no-spacing" style="padding:0 24px 80px">
+    <div class="cta-wrap">
+      <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/68d6aac32c72a07985a7bf7a_logo-TMCO.svg" loading="lazy" alt="" class="logo-cta" onerror="this.style.display='none'"/>
+      <h4 class="heading-cta">Seu negócio exige clareza no projeto, um time preparado e uma entrega consistente?</h4>
+      <a href="#contato" class="button-yellow_sm" style="background:#111110;color:#fff">
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="12" viewBox="0 0 14 12" fill="none" class="ico-button_sm_yellow" style="color:#EAC842"><path d="M0.75 5.75H12.75M12.75 5.75L7.75 0.75M12.75 5.75L7.75 10.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <div class="text-button">Fale com a gente</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section id="cases" class="grid-sec overflow-case">
+    <div class="container-line">
+      <div class="line-full-w">
+        <a href="#" class="badge-dark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_yellow"><path d="M3.66667 3.08333V2.61667C3.66667 1.96327 3.66667 1.63657 3.79383 1.38701C3.90568 1.16749 4.08416 0.989011 4.30368 0.877159C4.55324 0.75 4.87994 0.75 5.53333 0.75H6.46667C7.12006 0.75 7.44676 0.75 7.69632 0.877159C7.91584 0.989011 8.09432 1.16749 8.20617 1.38701C8.33333 1.63657 8.33333 1.96327 8.33333 2.61667V3.08333M3.08333 3.08333H8.91667M0.75 5.88333V8.45C0.75 9.43009 0.75 9.92014 0.940739 10.2945C1.10852 10.6238 1.37623 10.8915 1.70552 11.0593C2.07986 11.25 2.56991 11.25 3.55 11.25H8.45C9.43009 11.25 9.92014 11.25 10.2945 11.0593C10.6238 10.8915 10.8915 10.6238 11.0593 10.2945C11.25 9.92014 11.25 9.43009 11.25 8.45V5.88333C11.25 4.90324 11.25 4.4132 11.0593 4.03885C10.8915 3.70957 10.6238 3.44185 10.2945 3.27407C9.92014 3.08333 9.43009 3.08333 8.45 3.08333H3.55C2.56991 3.08333 2.07986 3.08333 1.70552 3.27407C1.37623 3.44185 1.10852 3.70957 0.940739 4.03885C0.75 4.4132 0.75 4.90324 0.75 5.88333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div class="text-button-yel medium">Cases</div>
+        </a>
+      </div>
+      <div class="conteiner-horizontal-simple">
+        <h3 class="heading-secondary_white ff-width">Projetos que geram valor no Brasil e no mundo</h3>
+        <div class="description-right">Soluções que fortalecem marcas e aceleram resultados.</div>
+      </div>
+    </div>
+    <div class="case-list-wrap">
+      <div class="case-cascade-list">
+
+        <div class="case-cascade-item">
+          <div class="column-card-case">
+            <div class="flex-col-case">
+              <div class="stack-wrapper"><div class="simple-badge">Tecnologia</div></div>
+              <div class="case-cascade-title">Adega Cartuxa: onde encontrar os vinhos EA?</div>
+            </div>
+            <div class="flex-col-case">
+              <div class="short-description-case">Plataforma digital para campanha de awareness da Adega Cartuxa, maior exportadora em valor de vinhos europeus para o Brasil, potencializado a interação do público com a marca.</div>
+              <a href="#" class="button-yellow_sm cases-button"><div class="text-button_md">Saiba mais</div><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-button_sm_yellow large"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+            </div>
+          </div>
+          <div class="column">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/696162b06e30ec73a6eac1f4_cartuxa-2025.jpg" loading="lazy" alt="" class="case-image-cascade"/>
+          </div>
+        </div>
+
+        <div class="case-cascade-item">
+          <div class="column-card-case">
+            <div class="flex-col-case">
+              <div class="stack-wrapper"><div class="simple-badge">Tecnologia</div></div>
+              <div class="case-cascade-title">Evertec: novo ecossistema Latam</div>
+            </div>
+            <div class="flex-col-case">
+              <div class="short-description-case">Desenvolvemos o novo site para a líder na América Latina em processamento de pagamentos. O projeto contemplou a centralização de todas as soluções das empresas adquiridas pela companhia nos últimos anos.</div>
+              <a href="#" class="button-yellow_sm cases-button"><div class="text-button_md">Saiba mais</div><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-button_sm_yellow large"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+            </div>
+          </div>
+          <div class="column">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/694ad759206ca81698fd677b_insta_01.jpg" loading="lazy" alt="" class="case-image-cascade"/>
+          </div>
+        </div>
+
+        <div class="case-cascade-item">
+          <div class="column-card-case">
+            <div class="flex-col-case">
+              <div class="stack-wrapper"><div class="simple-badge">Design</div></div>
+              <div class="case-cascade-title">Bertolini Móveis: sonho da casa brasileira</div>
+            </div>
+            <div class="flex-col-case">
+              <div class="short-description-case">Desenvolvimento de conceito e key visual para a Bertolini Móveis, referência nacional em móveis de aço.</div>
+              <a href="#" class="button-yellow_sm cases-button"><div class="text-button_md">Saiba mais</div><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-button_sm_yellow large"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+            </div>
+          </div>
+          <div class="column">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498e9a9ab14b89e33d59ac_bertolini.jpg" loading="lazy" alt="" class="case-image-cascade"/>
+          </div>
+        </div>
+
+        <div class="case-cascade-item">
+          <div class="column-card-case">
+            <div class="flex-col-case">
+              <div class="stack-wrapper"><div class="simple-badge">Performance</div></div>
+              <div class="case-cascade-title">Ray-Ban: You're On</div>
+            </div>
+            <div class="flex-col-case">
+              <div class="short-description-case">Campanha digital, com a equipe italiana da Ray-Ban, para consideração de marca no Brasil, em parceria com ópticas nacionais.</div>
+              <a href="#" class="button-yellow_sm cases-button"><div class="text-button_md">Saiba mais</div><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-button_sm_yellow large"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+            </div>
+          </div>
+          <div class="column">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69498dd4a4444650c126eb0e_rayban.jpg" loading="lazy" alt="" class="case-image-cascade"/>
+          </div>
+        </div>
+
+        <div class="case-cascade-item">
+          <div class="column-card-case">
+            <div class="flex-col-case">
+              <div class="stack-wrapper"><div class="simple-badge">Design</div></div>
+              <div class="case-cascade-title">Melissa Fusion</div>
+            </div>
+            <div class="flex-col-case">
+              <div class="short-description-case">Desenvolvimento de key visual para Melissa, para aplicações em PDV em diversos países.</div>
+              <a href="#" class="button-yellow_sm cases-button"><div class="text-button_md">Saiba mais</div><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-button_sm_yellow large"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+            </div>
+          </div>
+          <div class="column">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/68dc2f984b962cb065a1d4e1_33.jpg" loading="lazy" alt="" class="case-image-cascade"/>
+          </div>
+        </div>
+
+        <div class="case-cascade-item">
+          <div class="column-card-case">
+            <div class="flex-col-case">
+              <div class="stack-wrapper"><div class="simple-badge">Performance</div></div>
+              <div class="case-cascade-title">Unimed: estratégia para o lançamento da Umma, plano de saúde digital</div>
+            </div>
+            <div class="flex-col-case">
+              <div class="short-description-case">Projeto de performance digital, com foco em mídia paga, para validação de novo produto de saúde para a equipe de inovação da Unimed Rio Grande do Sul.</div>
+              <a href="#" class="button-yellow_sm cases-button"><div class="text-button_md">Saiba mais</div><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" class="ico-button_sm_yellow large"><path d="M7.5 5L12.5 10L7.5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+            </div>
+          </div>
+          <div class="column">
+            <img src="https://cdn.prod.website-files.com/68dbe417269b0430b691c9c7/69455a082c2cab7edc6ca52a_04.jpg" loading="lazy" alt="" class="case-image-cascade"/>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contato" class="grid-sec">
+    <div class="box-contact">
+      <div class="title-contact">
+        <div class="column-sxt5">
+          <a href="#" class="badge-dark" style="width:fit-content">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_yellow"><path d="M4.24772 6.12963L5.32464 7.16667L7.74772 4.83333M11.25 6C11.25 8.89949 8.89949 11.25 6 11.25C4.81209 11.25 0.750422 11.25 0.750422 11.25C0.750422 11.25 1.65995 9.06608 1.29595 8.33379C0.946497 7.63079 0.75 6.83834 0.75 6C0.75 3.1005 3.1005 0.75 6 0.75C8.89949 0.75 11.25 3.1005 11.25 6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div class="text-badge medium">Contato</div>
+          </a>
+          <h4 class="heading-secondary_white_contact">Vamos começar?</h4>
+          <div class="description-hero">Estamos prontos para entender o seu projeto e dar os próximos passos com você.</div>
+        </div>
+        <div class="column-trt">
+          <ul role="list" class="list-contact-check">
+            <li class="item-check-contact">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" class="ico_custom-list" style="color:#EAC842"><path d="M3 9L7 13L15 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div class="item-custom-list">Respondemos você rapidamente.</div>
+            </li>
+            <li class="item-check-contact">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" class="ico_custom-list" style="color:#EAC842"><path d="M3 9L7 13L15 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div class="item-custom-list">Atendimento feito por quem entende.</div>
+            </li>
+            <li class="item-check-contact">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" class="ico_custom-list" style="color:#EAC842"><path d="M3 9L7 13L15 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <div class="item-custom-list">Assinamos um NDA se necessário.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="form-contact">
+        <div class="w-form">
+          <form id="contactForm" class="form" onsubmit="handleSubmit(event)">
+            <div class="field-wrap">
+              <label class="rotulo-form">Nome <span>*</span></label>
+              <div class="field">
+                <input class="field-form with-ico" maxlength="256" name="Nome" placeholder="Nome completo" type="text" required/>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" class="ico-field" style="color:currentColor;opacity:0.4"><path d="M20 21C20 19.6044 20 18.9067 19.8278 18.3389C19.44 17.0605 18.4395 16.06 17.1611 15.6722C16.5933 15.5 15.8956 15.5 14.5 15.5H9.5C8.10444 15.5 7.40665 15.5 6.83886 15.6722C5.56045 16.06 4.56004 17.0605 4.17224 18.3389C4 18.9067 4 19.6044 4 21M16.5 7.5C16.5 9.98528 14.4853 12 12 12C9.51472 12 7.5 9.98528 7.5 7.5C7.5 5.01472 9.51472 3 12 3C14.4853 3 16.5 5.01472 16.5 7.5Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="rotulo-form">Telefone <span>*</span></label>
+              <div class="field">
+                <input class="field-form with-ico" name="telefone" placeholder="DDD + Número" type="tel" required/>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="ico-field phone" style="opacity:0.4"><path d="M6.62 10.79C8.06 13.62 10.38 15.94 13.21 17.38L15.41 15.18C15.69 14.9 16.08 14.82 16.43 14.93C17.55 15.3 18.75 15.5 20 15.5C20.55 15.5 21 15.95 21 16.5V20C21 20.55 20.55 21 20 21C10.61 21 3 13.39 3 4C3 3.45 3.45 3 4 3H7.5C8.05 3 8.5 3.45 8.5 4C8.5 5.25 8.7 6.45 9.07 7.57C9.18 7.92 9.1 8.31 8.82 8.59L6.62 10.79Z" fill="rgba(255,255,255,0.4)"></path></svg>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="rotulo-form">E-mail *</label>
+              <div class="field">
+                <input class="field-form with-ico" name="E-mail" placeholder="E-mail de trabalho" type="email" required/>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" class="ico-field" style="opacity:0.4"><path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" fill="rgba(255,255,255,0.4)"></path></svg>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="rotulo-form">Empresa <span>*</span></label>
+              <div class="field">
+                <input class="field-form with-ico" name="Empresa" placeholder="Nome da sua empresa" type="text" required/>
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" class="ico-field" style="opacity:0.4"><path d="M12 12C14.21 12 16 10.21 16 8S14.21 4 12 4 8 5.79 8 8 9.79 12 12 12ZM12 14C9.33 14 4 15.34 4 18V20H20V18C20 15.34 14.67 14 12 14Z" fill="rgba(255,255,255,0.4)"></path></svg>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="rotulo-form">Qual seu momento atual? *</label>
+              <div class="field">
+                <select name="Qual-seu-momento" required class="field-form select">
+                  <option value="">Escolha uma opção</option>
+                  <option value="Trabalho em uma empresa e preciso de um orçamento">Trabalho em uma empresa e preciso de um orçamento</option>
+                  <option value="Sou empreendedor e tenho uma demanda para orçar">Sou empreendedor e tenho uma demanda para orçar</option>
+                  <option value="Quero dar start em uma nova ideia">Quero dar start em uma nova ideia</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="rotulo-form">Tipo de projeto <span>*</span></label>
+              <div class="field">
+                <input class="field-form" name="tipo-projeto" placeholder="Descreva o que deseja criar" type="text" required/>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="rotulo-form">Qual a disponibilidade de investimento? *</label>
+              <div class="field">
+                <select name="Faixa-de-investimento" required class="field-form select">
+                  <option value="">Selecione o seu cenário</option>
+                  <option value="Até R$15 mil">Até R$15 mil</option>
+                  <option value="+R$16 mil">+R$16 mil</option>
+                  <option value="+R$50 mil">+R$50 mil</option>
+                  <option value="+R$100 mil">+R$100 mil</option>
+                  <option value="+R$200 mil">+R$200 mil</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="rotulo-form">Fale mais sobre seu projeto <span style="color:var(--text-muted)">(opcional)</span></label>
+              <div class="field">
+                <textarea name="Mensagem" maxlength="5000" placeholder="Público, prazos, objetivos, desafios" class="field-form message"></textarea>
+              </div>
+            </div>
+            <div class="field-wrap">
+              <label class="checkbox-field">
+                <div class="checkbox"></div>
+                <input type="checkbox" required style="opacity:0;position:absolute;z-index:-1"/>
+                <span class="privacy-label">Ao enviar este formulário, você confirma que leu e está de acordo com nossa <a href="/privacidade" class="link">Política de Privacidade.</a></span>
+              </label>
+            </div>
+            <div class="field-wrap">
+              <input type="submit" class="button-yellow_form" value="Enviar"/>
+            </div>
+          </form>
+          <div id="formSuccess" style="display:none;padding:24px;text-align:center;color:var(--yellow);font-weight:600">Obrigado! Entraremos em contato em breve.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS / IMPACT -->
+  <section class="grid-se-results">
+    <div class="container-line">
+      <div class="line-full-w">
+        <a href="#" class="badge-dark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_yellow"><path d="M11.25 6C11.25 8.89949 8.89949 11.25 6 11.25C3.1005 11.25 0.75 8.89949 0.75 6C0.75 3.1005 3.1005 0.75 6 0.75M8.91667 6C8.91667 7.61083 7.61083 8.91667 6 8.91667C4.38917 8.91667 3.08333 7.61083 3.08333 6C3.08333 4.38917 4.38917 3.08333 6 3.08333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div class="text-badge medium">Impacto</div>
+        </a>
+      </div>
+      <div class="conteiner-horizontal-simple">
+        <h3 class="heading-secondary_white midle-width">O que você ganha com a Creative TMCO</h3>
+        <div class="description-mid-right">Aqui cada projeto é conduzido com clareza, profundidade e método. Unimos bom atendimento, planejamento estratégico e execução objetiva para gerar resultados que impulsionam negócios e fortalecem marcas no longo prazo.</div>
+      </div>
+    </div>
+    <div class="wrap-grid-impacto">
+      <div class="grid-std">
+        <div class="card-grid" onclick="this.classList.toggle('active')">
+          <div class="content-card-acordeon">
+            <div class="acordeon-card-wrap">
+              <div class="acordeon-top-line">
+                <div class="slide-wrap">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="ico-slide-impacto"><path d="M6 12H18M18 12L13 7M18 12L13 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <div class="text-slide-impacto first-line">Estratégia</div>
+                  <div class="text-slide-impacto second-line">Criatividade</div>
+                </div>
+                <div class="why-title">Visão que orienta</div>
+              </div>
+              <div class="acordeon-bottom-line">
+                <div class="description-why">Base sólida para escolhas criativas, técnicas e eficazes.</div>
+              </div>
+            </div>
+            <div class="action-acordeon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ico-sanfona open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="ico-sanfona close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+        <div class="card-grid" onclick="this.classList.toggle('active')">
+          <div class="content-card-acordeon">
+            <div class="acordeon-card-wrap">
+              <div class="acordeon-top-line">
+                <div class="slide-wrap">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="ico-slide-impacto"><path d="M6 12H18M18 12L13 7M18 12L13 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <div class="text-slide-impacto first-line">Performance</div>
+                  <div class="text-slide-impacto second-line">Impacto</div>
+                </div>
+                <div class="why-title">Resultados que aceleram</div>
+              </div>
+              <div class="acordeon-bottom-line">
+                <div class="description-why">Decisões orientadas a crescimento, conversão e oportunidades.</div>
+              </div>
+            </div>
+            <div class="action-acordeon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ico-sanfona open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="ico-sanfona close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+        <div class="card-grid" onclick="this.classList.toggle('active')">
+          <div class="content-card-acordeon">
+            <div class="acordeon-card-wrap">
+              <div class="acordeon-top-line">
+                <div class="slide-wrap">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="ico-slide-impacto"><path d="M6 12H18M18 12L13 7M18 12L13 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <div class="text-slide-impacto first-line">Especialistas</div>
+                  <div class="text-slide-impacto second-line">Experiência</div>
+                </div>
+                <div class="why-title">Talento que constrói</div>
+              </div>
+              <div class="acordeon-bottom-line">
+                <div class="description-why">Profissionais experientes guiando design, mídia e tecnologia.</div>
+              </div>
+            </div>
+            <div class="action-acordeon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ico-sanfona open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="ico-sanfona close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+        <div class="card-grid" onclick="this.classList.toggle('active')">
+          <div class="content-card-acordeon">
+            <div class="acordeon-card-wrap">
+              <div class="acordeon-top-line">
+                <div class="slide-wrap">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" class="ico-slide-impacto"><path d="M6 12H18M18 12L13 7M18 12L13 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <div class="text-slide-impacto first-line">Processos</div>
+                  <div class="text-slide-impacto second-line">Transparência</div>
+                </div>
+                <div class="why-title">Método que gera segurança</div>
+              </div>
+              <div class="acordeon-bottom-line">
+                <div class="description-why">Fluxos claros que organizam e fortalecem cada entrega.</div>
+              </div>
+            </div>
+            <div class="action-acordeon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="ico-sanfona open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="ico-sanfona close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section id="sobre" class="grid-numbers">
+    <div class="container-line">
+      <div class="line-full-w">
+        <a href="#" class="badge-dark">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" class="ico-button_sm_yellow"><path d="M11.25 11.25H2.61667C1.96327 11.25 1.63657 11.25 1.38701 11.1228C1.16749 11.011 0.989011 10.8325 0.877159 10.613C0.75 10.3634 0.75 10.0367 0.75 9.38333V0.75M3.08333 7.75L6 4.25L8.33333 6.58333L11.25 3.08333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          <div class="text-badge medium">Números</div>
+        </a>
+      </div>
+      <div class="conteiner-horizontal-simple">
+        <h5 class="heading-secondary_white midle-width" style="font-size:clamp(18px,2.5vw,32px)">Resultados</h5>
+        <div class="description-mid-right">Ao longo da nossa trajetória, acumulamos experiência, parcerias e entregas que refletem o nosso compromisso. Cada projeto aprimora nossos processos e amplia nossa capacidade de gerar resultados que impulsionam marcas.</div>
+      </div>
+    </div>
+    <div class="wrap-grid-numbers">
+      <div class="metric-card highlight-card">
+        <h6 class="number-dark">11 anos</h6>
+        <div class="content-number"><div class="number-title">Atuação</div><div class="number-description">No mercado do marketing</div></div>
+      </div>
+      <div class="metric-card-image" style="grid-column:span 2">
+        <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/694958c875d31d2ec181f087_creative%20tmco.jpg" loading="lazy" alt="" class="image-4-3"/>
+      </div>
+      <div class="metric-card silver-card">
+        <h6 class="number-dark">250+</h6>
+        <div class="content-number"><div class="number-title">Clientes</div><div class="number-description">Satisfeitos e bem atendidos</div></div>
+      </div>
+      <div class="metric-card dark-number">
+        <h6 class="number-silver">10+</h6>
+        <div class="content-number"><div class="number-title-silver">Países</div><div class="number-description-silver">Atendidos em diversas frentes de projetos</div></div>
+      </div>
+      <div class="metric-card-image" style="grid-column:span 2">
+        <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/694958e75e11aefb23ad8b5e_team%20creative.jpg" loading="lazy" alt="" class="image-4-3"/>
+      </div>
+      <div class="metric-card silver-card-two-col">
+        <h6 class="number-dark">100+</h6>
+        <div class="content-number"><div class="number-title">Projetos de site</div><div class="number-description">Entregues nos últimos 4 anos</div></div>
+      </div>
+      <div class="metric-card highlight-card-secondary">
+        <h6 class="number-dark" style="color:var(--yellow)">+300</h6>
+        <div class="content-number"><div class="number-title" style="color:var(--white)">Identidades visuais</div><div class="number-description" style="color:var(--text-muted)">Consistentes e bem desenvolvidas</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="grid-sec-faq">
+    <div class="column">
+      <div class="left-column">
+        <div class="faq-top-content">
+          <a href="#" class="badge-dark" style="width:fit-content">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 14 14" fill="none" class="ico-button_sm_yellow"><path d="M6.98076 7.4375C7.56409 6.85417 8.14741 6.6235 8.14741 5.97917C8.14741 5.33483 7.62508 4.8125 6.98074 4.8125C6.43712 4.8125 5.98035 5.18431 5.85083 5.6875M6.98076 9.1875H6.98659M12.25 7C12.25 9.89949 9.89949 12.25 7 12.25C4.1005 12.25 1.75 9.89949 1.75 7C1.75 4.1005 4.1005 1.75 7 1.75C9.89949 1.75 12.25 4.1005 12.25 7Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+            <div class="text-badge medium">FAQ</div>
+          </a>
+          <h3 class="heading-secondary_white">Alguma dúvida?</h3>
+          <div class="description-std">Em nossa jornada, entregamos resultados excepcionais. Com um foco em performance, garantimos a satisfação dos nossos clientes. Cada projeto é uma oportunidade de inovar e superar expectativas.</div>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+      <div class="wrap-faq">
+        <div class="grid-faq">
+          <div class="card-faq" onclick="this.classList.toggle('active')">
+            <div class="content-acordeon">
+              <div class="acordeon-card-wrap">
+                <div class="acordeon-title"><div class="faq-title">Branding e marketing integrados</div></div>
+                <div class="acordeon-description"><div class="description-faq">Identificamos suas necessidades e objetivos para criar um plano de ação eficaz.</div></div>
+              </div>
+              <div class="buttons-acordeon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="acordeon-ico open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="acordeon-ico close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-faq">
+          <div class="card-faq" onclick="this.classList.toggle('active')">
+            <div class="content-acordeon">
+              <div class="acordeon-card-wrap">
+                <div class="acordeon-title"><div class="faq-title">Como funciona o processo de criação?</div></div>
+                <div class="acordeon-description"><div class="description-faq">Trabalhamos em etapas claras: descoberta, planejamento, execução e entrega — com comunicação constante durante todo o projeto.</div></div>
+              </div>
+              <div class="buttons-acordeon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="acordeon-ico open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="acordeon-ico close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-faq">
+          <div class="card-faq" onclick="this.classList.toggle('active')">
+            <div class="content-acordeon">
+              <div class="acordeon-card-wrap">
+                <div class="acordeon-title"><div class="faq-title">Quais tipos de projetos vocês atendem?</div></div>
+                <div class="acordeon-description"><div class="description-faq">Atendemos projetos de design, performance digital e tecnologia web — desde identidade visual até plataformas institucionais completas.</div></div>
+              </div>
+              <div class="buttons-acordeon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="acordeon-ico open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="acordeon-ico close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="grid-faq">
+          <div class="card-faq" onclick="this.classList.toggle('active')">
+            <div class="content-acordeon">
+              <div class="acordeon-card-wrap">
+                <div class="acordeon-title"><div class="faq-title">Vocês atendem empresas fora do Brasil?</div></div>
+                <div class="acordeon-description"><div class="description-faq">Sim! Temos clientes em mais de 10 países. Nossa equipe está preparada para trabalhar remotamente com empresas de qualquer localização.</div></div>
+              </div>
+              <div class="buttons-acordeon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 10 10" fill="none" class="acordeon-ico open"><path d="M0.75 4.75H8.75M4.75 0.75V8.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="2" viewBox="0 0 10 2" fill="none" class="acordeon-ico close"><path d="M0.75 0.75L8.75 0.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-wrap">
+    <div class="top-footer">
+      <div class="basic-infos">
+        <img src="https://cdn.prod.website-files.com/68d696d89d3d9a80b3add0b7/68d6aac32c72a07985a7bf7a_logo-TMCO.svg" loading="lazy" alt="Creative TMCO" class="logo-footer" onerror="this.parentElement.querySelector('.logo-footer-text').style.display='block';this.style.display='none'"/>
+        <span class="logo-footer-text" style="display:none;font-size:16px;font-weight:800;color:white;letter-spacing:-0.04em">Creative TMCO</span>
+        <div class="info-box">
+          <div class="info-text">(11) 99562-5466</div>
+          <div class="info-text">oi@creativetm.co</div>
+          <div class="info-text">R. Tronca, 2660 - Sala 1402 - Rio Branco, Caxias do Sul - RS</div>
+        </div>
+        <div class="social-box">
+          <a href="https://www.linkedin.com/company/creativeteam-co" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 18 18" fill="none" class="social-icon"><path fill-rule="evenodd" clip-rule="evenodd" d="M1.32913 0C0.595299 0 0 0.577688 0 1.28939V16.711C0 17.4228 0.595369 18 1.32913 18H16.6549C17.389 18 17.984 17.4227 17.984 16.7108V1.28939C17.984 0.577688 17.389 0 16.6549 0H1.32913ZM5.46445 6.95995V15.0636H2.77331V6.95995H5.46445ZM5.64183 4.4538C5.64183 5.23146 5.0577 5.85372 4.11944 5.85372H4.10181C3.1986 5.85365 2.61469 5.23139 2.61469 4.45373C2.61469 3.65843 3.21624 3.05353 4.13728 3.05353C5.0577 3.05353 5.62427 3.65843 5.64183 4.4538ZM9.64496 15.0636H6.95403C6.95396 15.0639 6.9893 7.72045 6.95417 6.96023H9.64517V8.10727C10.0029 7.55521 10.6431 6.76997 12.0706 6.76997C13.8411 6.76997 15.1685 7.92822 15.1685 10.4172V15.0636H12.4777V10.7288C12.4777 9.63935 12.088 8.89629 11.1145 8.89629C10.3709 8.89629 9.92807 9.3974 9.73362 9.88151C9.66252 10.0543 9.64496 10.2968 9.64496 10.5386V15.0636Z" fill="currentColor"></path></svg>
+          </a>
+          <a href="https://www.instagram.com/creativeteamco/" target="_blank">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 18 18" fill="none" class="social-icon"><rect x="0.75" y="0.75" width="16.5" height="16.5" rx="4.25" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="3.5" stroke="currentColor" stroke-width="1.5"/><circle cx="13.25" cy="4.75" r="0.75" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="right-footer">
+        <div class="footer-col">
+          <div class="footer-title">Serviços</div>
+          <a href="#" class="footer-link">Design</a>
+          <a href="#" class="footer-link">Performance</a>
+          <a href="#" class="footer-link">Tecnologia</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-title">Empresa</div>
+          <a href="#sobre" class="footer-link">Sobre nós</a>
+          <a href="#cases" class="footer-link">Cases</a>
+          <a href="#contato" class="footer-link">Contato</a>
+        </div>
+      </div>
+    </div>
+    <div class="bottom-footer">
+      <div class="copyright">© 2024 Creative TMCO. Todos os direitos reservados.</div>
+      <a href="/privacidade" class="footer-link" style="font-size:12px">Política de Privacidade</a>
+    </div>
+  </div>
+</footer>
+
+</section>
+
+<script>
+// Mobile menu toggle
+const toggle = document.getElementById('menuToggle');
+const mobileNav = document.getElementById('mobileNav');
+toggle.addEventListener('click', () => {
+  const isOpen = mobileNav.classList.toggle('active');
+  toggle.querySelector('.hamb').style.display = isOpen ? 'none' : 'block';
+  toggle.querySelector('.close').style.display = isOpen ? 'block' : 'none';
+});
+
+// Close mobile nav on link click
+mobileNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mobileNav.classList.remove('active');
+    toggle.querySelector('.hamb').style.display = 'block';
+    toggle.querySelector('.close').style.display = 'none';
+  });
+});
+
+// Services acordeon
+const serviceItems = document.querySelectorAll('.service-item-acordeon');
+const serviceImages = document.querySelectorAll('.image-service-acordeon-item');
+
+serviceItems.forEach(item => {
+  item.addEventListener('click', () => {
+    const slug = item.dataset.slug;
+    serviceItems.forEach(i => i.classList.remove('active'));
+    serviceImages.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+    const matchingImage = document.querySelector(`.image-service-acordeon-item[data-slug="${slug}"]`);
+    if (matchingImage) matchingImage.classList.add('active');
+  });
+});
+
+// Scroll animations
+const fadeEls = document.querySelectorAll('.fade-in');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+fadeEls.forEach(el => observer.observe(el));
+
+// Form submission
+function handleSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// Add fade-in to sections on scroll
+document.querySelectorAll('.case-cascade-item, .card-bento-grid, .metric-card, .card-grid').forEach(el => {
+  el.classList.add('fade-in');
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
